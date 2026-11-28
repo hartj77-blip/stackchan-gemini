@@ -62,8 +62,6 @@ firmware's name.
 | **The face** is home: it breathes, blinks and looks around. The top bar shows the status ("PAT TO TALK"), the gear and the clock. | **Quick panel** (the gear): AI, Speak, Bluetooth, head mode, brightness, and a way into all Settings. |
 | ![Settings > Display](docs/images/settings.png) | ![The music player](docs/images/player.png) |
 | **Settings**: everything is live and saved at once, nothing reboots. | **Music player** with cover art, seek bar, skip, volume and a More page. |
-| ![Photo booth camera](docs/images/camera.png) | ![Photo gallery](docs/images/gallery.png) |
-| **Photo booth**: tap the shutter or pat the head, with a countdown. | **Photos** saved to the SD card; swipe through them. |
 
 Four themes, same features and different layouts (Settings > Display >
 Theme): Default, Aqua (Mac OS X), Luna (Windows XP) and Terminal (btop on a
