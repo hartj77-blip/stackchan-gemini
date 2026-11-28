@@ -4,18 +4,11 @@ The base Stack-chan: an M5Stack CoreS3 Stack-chan you talk to through
 Gemini Live, using everything the robot itself has, with nothing on a PC
 behind it. ESP-IDF 5.4 / C++20.
 
-It is the first of three firmwares on the same shared core
+It is built on the shared core
 ([stackchan-core](https://github.com/hartj77-blip/stackchan-core), the
-`core/` submodule):
-
-| Tier | Firmware | What it adds |
-|---|---|---|
-| Base | **Stackchan Gemini** (this) | The robot and Gemini: face, voice, head, light bars, senses, camera / photo booth, SD-card music and videos, NFC cards, themes |
-| Mid | Stackchan Roombot | Bedroom apps: clock, alarms, calendar, lights, media, photo booth (a PC hub) |
-| Top | Stackchan Server Bot | A home-server coworker: dashboards, ring language, ID cards (a server desk) |
-
-All three use the same partition table and settings, so one robot can switch
-between them over Wi-Fi and keep its Wi-Fi, Gemini key and calibration.
+`core/` submodule). It has the face, voice, head, light bars, senses,
+camera / photo booth, SD-card music and videos, NFC cards and themes, and
+keeps its Wi-Fi, Gemini key and servo calibration across firmware updates.
 
 ## What it does
 
@@ -69,8 +62,6 @@ firmware's name.
 | **The face** is home: it breathes, blinks and looks around. The top bar shows the status ("PAT TO TALK"), the gear and the clock. | **Quick panel** (the gear): AI, Speak, Bluetooth, head mode, brightness, and a way into all Settings. |
 | ![Settings > Display](docs/images/settings.png) | ![The music player](docs/images/player.png) |
 | **Settings**: everything is live and saved at once, nothing reboots. | **Music player** with cover art, seek bar, skip, volume and a More page. |
-| ![Photo booth camera](docs/images/camera.png) | ![Photo gallery](docs/images/gallery.png) |
-| **Photo booth**: tap the shutter or pat the head, with a countdown. | **Photos** saved to the SD card; swipe through them. |
 
 Four themes, same features and different layouts (Settings > Display >
 Theme): Default, Aqua (Mac OS X), Luna (Windows XP) and Terminal (btop on a
