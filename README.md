@@ -57,10 +57,72 @@ command puts all of it on the card over Wi-Fi (`make sdcard`, step 5
 below): 26 photo booth stickers and frames, a public-domain (CC0) Bach
 recording, and NASA's film of the Apollo 11 launch.
 
+## What it looks like
+
+The robot's screen is 320 x 240. These are renders of the real UI code
+(`make -C core/tools/ui_preview shots`), not photos; title bars show the
+firmware's name.
+
+| | |
+|---|---|
+| ![The face, talking, with the now-playing chip](docs/images/face.png) | ![The quick panel](docs/images/quick-panel.png) |
+| **The face** is home: it breathes, blinks and looks around. The top bar shows the status ("PAT TO TALK"), the gear and the clock. | **Quick panel** (the gear): AI, Speak, Bluetooth, head mode, brightness, and a way into all Settings. |
+| ![Settings > Display](docs/images/settings.png) | ![The music player](docs/images/player.png) |
+| **Settings**: everything is live and saved at once, nothing reboots. | **Music player** with cover art, seek bar, skip, volume and a More page. |
+| ![Photo booth camera](docs/images/camera.png) | ![Photo gallery](docs/images/gallery.png) |
+| **Photo booth**: tap the shutter or pat the head, with a countdown. | **Photos** saved to the SD card; swipe through them. |
+
+Four themes, same features and different layouts (Settings > Display >
+Theme): Default, Aqua (Mac OS X), Luna (Windows XP) and Terminal (btop on a
+CRT).
+
+![The face in all four themes](docs/images/themes-face.png)
+![The player in all four themes](docs/images/themes-player.png)
+
+## Using the robot
+
+- **Talk:** pat the top of its head (or stroke it), and it listens for about
+  8 seconds, with a chime and a green glow in the light bars. A reply keeps
+  it listening for a follow-up. Turn **Always listening** on in Settings or
+  the quick panel and it listens all the time.
+- **Face = home.** Swipe sideways on the face to open the app launcher. Tap
+  the gear (top right) for the quick panel. In any app, **Back** is top-left
+  (or swipe right from the left edge) and **Close** (X) returns to the face.
+- **Sleep:** at night it falls asleep after a few minutes of quiet and wakes
+  when you touch it, talk, or pick it up.
+
+## Apps
+
+| App | What it does |
+|---|---|
+| **Music** | Browse the SD card's `music/` by folder, album or favourites; play, seek, skip, shuffle, sleep timer. Files over 20 minutes (audiobooks) resume where you left them. |
+| **Videos** | Full-screen clips with sound from `videos/` on the card. |
+| **Now Playing** | The player screen for whatever is playing (music or video): cover, seek bar, volume, Details, Favourite. |
+| **Photo Booth** | Camera with a countdown; decorate with sticker packs and frames, then save to the SD card; browse the gallery. |
+| **NFC cards** | Pick what a card should do (say something, play a song, set lights, dance, several steps) and write it to a tag; tapping a card runs it. Your own cards are kept under More > My cards. |
+| **Head** | Mode Off / Random / Locked, a pad to aim it by hand, calibration, and Rest / Wake home poses. |
+| **LEDs** | Light-bar effect (Alive plus manual effects), colour theme, brightness. |
+| **Settings** | Assistant (AI on/off, Speak, Always listening), Head, Connections (Wi-Fi, Bluetooth), Display (theme, brightness, auto brightness, screen sleep, 12/24 h), About. |
+
+Things to say: "play Bach", "play the Apollo video", "make the lights
+blue", "dance", "turn the volume down", "open the photo booth", "what time
+is it", "what's the weather" (Gemini searches the web).
+
 ## Get it running
 
 You need an M5Stack CoreS3 on a Stack-chan body, a USB-C cable, a 2.4 GHz
-Wi-Fi network and a free Gemini API key.
+Wi-Fi network, a free Gemini API key and, for the photo booth, music and
+videos, a microSD card (FAT32, 32 GB or less). The build runs on Linux or
+macOS (Windows: use WSL), with `git`, `make`, Python 3 and ESP-IDF 5.4.
+
+The short version, once ESP-IDF is installed and the two lines of
+`sdkconfig.defaults.local` below are filled in:
+
+```sh
+git clone --recursive https://github.com/hartj77-blip/stackchan-gemini.git
+cd stackchan-gemini && core/tools/apply-m5-patches.sh
+make set-target && make build && make flash
+```
 
 ### 1. Get a Gemini API key
 
@@ -121,6 +183,14 @@ press reset once.
 
 The robot boots, joins your Wi-Fi and its status line shows Gemini
 connecting. Pat its head and talk.
+
+### First boot
+
+The face appears and the top bar reads "Waiting for Wi-Fi", then
+"Connecting", then "PAT TO TALK" once Gemini is up. Pat its head and talk.
+Settings > About shows the robot's IP address; browse to it to use the web
+page below. Servo calibration (Settings > Head > Calibrate) is worth doing
+once, so the head's limits fit your unit.
 
 ### 4. Link Wi-Fi or Gemini without rebuilding
 
@@ -210,6 +280,17 @@ step** makes a card that does several things in a row. Then:
 
 The same choices (with built-in phrases) are on the robot's own screen in
 Apps > NFC cards.
+
+### Everything else that's useful
+
+- **Light bars or head don't move:** check Settings > Head (mode must not be
+  Off) and the LEDs app. The head won't move while the robot is speaking.
+- **Photo booth / music say "no SD card":** reseat the card (FAT32, 32 GB
+  or less) and reboot.
+- **See what it's doing:** `http://<robot-ip>/api/gemini/log` (last log
+  lines) and `/api/gemini/diag` (memory, tasks, reset reason).
+- **A bad update:** the bootloader rolls back to the previous firmware
+  automatically.
 
 ### If Gemini doesn't answer
 
